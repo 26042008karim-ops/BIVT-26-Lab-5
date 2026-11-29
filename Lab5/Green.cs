@@ -396,7 +396,6 @@ namespace Lab5
         }
         public void Task11(int[,] matrix)
         {
-
             // code here
             if (matrix == null || matrix.GetLength(0) < 1 || matrix.GetLength(1) < 1)
                 return;
@@ -408,19 +407,42 @@ namespace Lab5
             {
                 int[] column = new int[rows];
                 for (int i = 0; i < rows; i++)
+                {
                     column[i] = matrix[i, j];
+                }
+                for (int i = 1; i < rows; i++)
+                {
+                    int key = column[i];
+                    int k = i - 1;
 
-                int[] sorted;
-                if (j % 2 == 0)
-                    sorted = column.OrderByDescending(x => x).ToArray();
-                else
-                    sorted = column.OrderBy(x => x).ToArray();
+                    
+                    if (j % 2 == 0)
+                    {
+                        while (k >= 0 && column[k] < key)
+                        {
+                            column[k + 1] = column[k];
+                            k--;
+                        }
+                    }
+                    
+                    else
+                    {
+                        while (k >= 0 && column[k] > key)
+                        {
+                            column[k + 1] = column[k];
+                            k--;
+                        }
+                    }
+                    column[k + 1] = key;
+                }
 
+                
                 for (int i = 0; i < rows; i++)
-                    matrix[i, j] = sorted[i];
+                {
+                    matrix[i, j] = column[i];
+                }
             }
             // end
-
         }
         public void Task12(int[][] array)
         {
